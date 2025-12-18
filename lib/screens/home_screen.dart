@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
-import '/screens/profile_screen.dart';
+import 'profile_screen.dart';
+
 class HomeScreen extends StatelessWidget {
   final dynamic user; // รับ User object จากหน้า Login
 

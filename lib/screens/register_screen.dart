@@ -37,8 +37,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (value == null || value.isEmpty) {
       return 'กรุณากรอกอีเมล';
     }
-    final emailRegex =
-        RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$');
+    final emailRegex = RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$');
     if (!emailRegex.hasMatch(value)) {
       return 'รูปแบบอีเมลไม่ถูกต้อง';
     }
@@ -74,6 +73,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
       // จำลองเรียก API
       await Future.delayed(const Duration(seconds: 2));
+
+      if (!mounted) return;
 
       setState(() => _isLoading = false);
 
@@ -192,8 +193,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     onPressed: () {
                       setState(() {
-                        _obscureConfirmPassword =
-                            !_obscureConfirmPassword;
+                        _obscureConfirmPassword = !_obscureConfirmPassword;
                       });
                     },
                   ),
@@ -227,10 +227,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           color: Colors.white,
                         ),
                       )
-                    : const Text(
-                        'ลงทะเบียน',
-                        style: TextStyle(fontSize: 18),
-                      ),
+                    : const Text('ลงทะเบียน', style: TextStyle(fontSize: 18)),
               ),
               const SizedBox(height: 16),
 
